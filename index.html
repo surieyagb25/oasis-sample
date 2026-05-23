@@ -543,8 +543,36 @@
 <!-- ─── NAV ─── -->
 <nav>
   <div class="nav-logo">
-    <div class="nav-logo-icon">🌊</div>
-    <div class="nav-brand">Oasis <span>Chips</span></div>
+    <svg class="oasis-nav-logo" viewBox="0 0 178 50" xmlns="http://www.w3.org/2000/svg" style="height:46px;width:auto;">
+      <defs>
+        <linearGradient id="oRing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E91E8C"/>
+          <stop offset="60%" stop-color="#D81B60"/>
+          <stop offset="100%" stop-color="#FF4B2B"/>
+        </linearGradient>
+        <linearGradient id="flameG" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FF9800"/>
+          <stop offset="100%" stop-color="#FFD600"/>
+        </linearGradient>
+        <linearGradient id="waveG" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFD000"/>
+          <stop offset="100%" stop-color="#FF6B1A"/>
+        </linearGradient>
+      </defs>
+      <!-- Flame chip above O -->
+      <ellipse cx="20" cy="6" rx="7" ry="3.5" fill="url(#flameG)" transform="rotate(-15 20 6)"/>
+      <!-- O ring -->
+      <circle cx="20" cy="27" r="15" fill="none" stroke="url(#oRing)" stroke-width="5.5"/>
+      <!-- asis bold text -->
+      <text x="39" y="38" font-family="'Arial Black',Impact,'Helvetica Neue',sans-serif" font-weight="900" font-size="26" fill="#1A0A00" letter-spacing="-0.5">asis</text>
+      <!-- 3 wave swooshes -->
+      <path d="M4,42 C9,39 15,45 21,42 C27,39 33,45 39,42" stroke="url(#waveG)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M2,46 C9,43 17,49 25,46 C33,43 41,49 49,46" stroke="url(#waveG)" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.75"/>
+      <!-- Chips script -->
+      <text x="96" y="28" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="15" fill="#7B4F1E" font-weight="600">Chips</text>
+      <!-- Bite into Bliss tagline -->
+      <text x="89" y="42" font-family="Georgia,serif" font-style="italic" font-size="10" fill="#A07040" letter-spacing="0.3">Bite into Bliss</text>
+    </svg>
   </div>
   <ul class="nav-links">
     <li><a href="#menu">Menu</a></li>
@@ -566,9 +594,37 @@
     <div class="circle"></div>
   </div>
   <div class="hero-content">
-    <div class="hero-badge">🍔 Coimbatore's Favourite Spot</div>
-    <h1>Taste The <span>Oasis</span> Experience</h1>
-    <p class="hero-sub">Fresh burgers, crispy fries, bubble teas &amp; so much more — crafted with love in Jothipuram, Coimbatore.</p>
+    <!-- Hero Logo -->
+    <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" style="width:min(300px,80vw);margin-bottom:18px;filter:drop-shadow(0 4px 18px rgba(0,0,0,0.22));animation:fadeSlideUp .6s ease both;" aria-label="Oasis Chips">
+      <defs>
+        <linearGradient id="hoRing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E91E8C"/>
+          <stop offset="60%" stop-color="#D81B60"/>
+          <stop offset="100%" stop-color="#FF4B2B"/>
+        </linearGradient>
+        <linearGradient id="hFlame" x1="0%" y1="100%" x2="80%" y2="0%">
+          <stop offset="0%" stop-color="#FF9800"/>
+          <stop offset="100%" stop-color="#FFD600"/>
+        </linearGradient>
+        <linearGradient id="hWave" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFD000"/>
+          <stop offset="100%" stop-color="#FF6B1A"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="34" cy="9" rx="11" ry="5.5" fill="url(#hFlame)" transform="rotate(-15 34 9)"/>
+      <circle cx="34" cy="44" r="25" fill="none" stroke="url(#hoRing)" stroke-width="8.5"/>
+      <text x="64" y="60" font-family="'Arial Black',Impact,sans-serif" font-weight="900" font-size="44" fill="white" letter-spacing="-0.5">asis</text>
+      <path d="M8,70 C17,65 27,73 37,70 C47,65 57,73 67,70" stroke="url(#hWave)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M5,77 C17,72 30,80 43,77 C56,72 69,80 82,77" stroke="url(#hWave)" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.75"/>
+      <path d="M2,83 C17,78 33,86 50,83 C67,78 83,86 100,83" stroke="url(#hWave)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+      <text x="160" y="54" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="27" fill="white" font-weight="600">Chips</text>
+      <text x="147" y="73" font-family="Georgia,serif" font-style="italic" font-size="16" fill="rgba(255,255,255,0.88)" letter-spacing="0.5">Bite into Bliss</text>
+      <rect x="108" y="78" width="185" height="14" rx="7" fill="#00BCD4" opacity="0.9"/>
+      <text x="200" y="89" font-family="'Arial',sans-serif" font-size="8" fill="white" font-weight="700" text-anchor="middle" letter-spacing="1.5">CHIPS, SWEETS &amp; SAVORIES</text>
+    </svg>
+    <div class="hero-badge">📍 Jothipuram, Coimbatore</div>
+    <h1>Every Bite is<br><span>Pure Bliss</span></h1>
+    <p class="hero-sub">Burgers, crispy fries, bubble teas, fried chicken &amp; more — freshly made with love in Coimbatore.</p>
     <div class="hero-btns">
       <a href="#menu" class="btn-primary">🍽️ Explore Menu</a>
       <a href="tel:+919043198313" class="btn-secondary">📞 Order Now</a>
@@ -760,17 +816,16 @@
     <p class="section-sub" style="margin:0 auto;">Get your Oasis Chips favourites delivered hot &amp; fresh to your door!</p>
   </div>
   <div class="delivery-cards">
-    <div class="delivery-card reveal">
-      <div class="delivery-logo swiggy-color">swiggy</div>
-      <div style="font-size:13px;font-weight:700;color:#666;">30–40 min delivery</div>
-      <div class="delivery-tagline">Fast &amp; Reliable</div>
-      <a href="https://www.swiggy.com" target="_blank" class="delivery-btn swiggy-btn">Order on Swiggy 🛵</a>
-    </div>
-    <div class="delivery-card reveal">
-      <div class="delivery-logo zomato-color">zomato</div>
-      <div style="font-size:13px;font-weight:700;color:#666;">25–35 min delivery</div>
-      <div class="delivery-tagline">Real-time Tracking</div>
-      <a href="https://www.zomato.com" target="_blank" class="delivery-btn zomato-btn">Order on Zomato 🛵</a>
+    <div class="delivery-card reveal" style="min-width:280px;max-width:380px;padding:36px 52px;">
+      <svg viewBox="0 0 150 50" xmlns="http://www.w3.org/2000/svg" style="width:150px;height:50px;margin-bottom:4px;">
+        <defs><linearGradient id="zGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E84040"/><stop offset="100%" stop-color="#C62828"/></linearGradient></defs>
+        <rect x="2" y="7" width="34" height="34" rx="8" fill="url(#zGrad)"/>
+        <text x="19" y="32" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="22" fill="white">z</text>
+        <text x="42" y="34" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="24" fill="#E23744" letter-spacing="-0.5">omato</text>
+      </svg>
+      <div style="font-size:14px;font-weight:700;color:#555;margin-top:8px;">25&#8211;35 min delivery &#9889;</div>
+      <div class="delivery-tagline" style="margin:8px 0;">Order &amp; Track in Real-Time</div>
+      <a href="https://www.zomato.com" target="_blank" class="delivery-btn zomato-btn" style="font-size:15px;padding:13px 32px;margin-top:6px;">Order on Zomato &#x1F6F5;</a>
     </div>
   </div>
 </section>
@@ -878,7 +933,7 @@
     </div>
     <div class="map-embed reveal-right">
       <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.533!2d76.9966!3d11.0324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDAyJzAwLjAiTiA3NsKwNTknNDcuNiJF!5e0!3m2!1sen!2sin!4v1600000000000"
+        src="https://maps.google.com/maps?q=11.1550324,76.9439189&z=17&output=embed"
         allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
       </iframe>
     </div>
@@ -888,7 +943,7 @@
 <!-- ─── FOOTER ─── -->
 <footer>
   <div class="footer-logo">Oasis <span>Chips</span></div>
-  <p style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:20px;font-weight:600;">Chips · Sweets · Savories · Coimbatore</p>
+  <p style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:20px;font-weight:600;">Bite into Bliss · Chips, Sweets &amp; Savories · Coimbatore</p>
   <ul class="footer-links">
     <li><a href="#home">Home</a></li>
     <li><a href="#menu">Menu</a></li>
