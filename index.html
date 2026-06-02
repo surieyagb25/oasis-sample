@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Oasis Chips – Coimbatore</title>
+<meta name="theme-color" content="#FFD000"/>
+<title>Flavour Stop – Coimbatore</title>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
   :root {
@@ -17,9 +18,7 @@
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
-
   html{scroll-behavior:smooth;}
-
   body{
     font-family:'Nunito',sans-serif;
     background:var(--cream);
@@ -32,27 +31,11 @@
     position:fixed;top:0;left:0;right:0;z-index:999;
     display:flex;align-items:center;justify-content:space-between;
     padding:14px 6%;
-    background:rgba(255,208,0,.97);
-    backdrop-filter:blur(12px);
+    background:var(--yellow);
     box-shadow:0 2px 20px rgba(0,0,0,.12);
-    transition:background .3s;
+    transition:padding .3s;
   }
   .nav-logo{display:flex;align-items:center;gap:10px;}
-  .nav-logo-icon{
-    width:48px;height:48px;
-    background:linear-gradient(135deg,var(--red),var(--orange));
-    border-radius:14px;
-    display:flex;align-items:center;justify-content:center;
-    font-family:'Bangers',cursive;
-    font-size:22px;color:#fff;
-    box-shadow:0 4px 14px rgba(232,40,26,.4);
-    position:relative;overflow:hidden;
-  }
-  .nav-logo-icon::after{
-    content:'';position:absolute;top:-50%;left:-50%;
-    width:200%;height:200%;
-    background:radial-gradient(circle,rgba(255,255,255,.25) 0%,transparent 60%);
-  }
   .nav-brand{font-family:'Bangers',cursive;font-size:26px;letter-spacing:1px;color:var(--dark);}
   .nav-brand span{color:var(--red);}
   .nav-links{display:flex;gap:28px;list-style:none;}
@@ -67,19 +50,39 @@
     font-weight:800;font-size:14px;text-decoration:none;
     box-shadow:0 4px 16px rgba(232,40,26,.4);
     transition:transform .2s,box-shadow .2s;
+    white-space:nowrap;
   }
   .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,40,26,.5);}
 
   .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
   .hamburger span{width:26px;height:3px;background:var(--dark);border-radius:3px;transition:.3s;}
 
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu{
+    display:none;
+    position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;
+    background:var(--yellow);
+    flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    font-family:'Bangers',cursive;font-size:34px;
+    color:var(--dark);text-decoration:none;letter-spacing:2px;
+  }
+  .mobile-close{
+    position:absolute;top:20px;right:24px;
+    background:none;border:none;font-size:36px;cursor:pointer;color:var(--dark);
+    line-height:1;
+  }
+
   /* ─── HERO ─── */
   .hero{
     min-height:100vh;
     background:linear-gradient(135deg,#FFD000 0%,#FF8C00 55%,#E8281A 100%);
     position:relative;overflow:hidden;
-    display:flex;align-items:center;
+    display:flex;align-items:center;flex-wrap:wrap;
     padding:120px 6% 60px;
+    gap:40px;
   }
   .hero-bg-circles{position:absolute;inset:0;pointer-events:none;}
   .circle{
@@ -94,7 +97,7 @@
 
   .hero-content{
     position:relative;z-index:2;
-    flex:1;max-width:540px;
+    flex:1;min-width:280px;max-width:540px;
   }
   .hero-badge{
     display:inline-block;
@@ -108,7 +111,7 @@
   }
   .hero h1{
     font-family:'Bangers',cursive;
-    font-size:clamp(52px,8vw,88px);
+    font-size:clamp(48px,8vw,88px);
     line-height:.96;
     color:#fff;
     text-shadow:0 4px 24px rgba(0,0,0,.22);
@@ -134,7 +137,7 @@
     font-weight:900;font-size:15px;text-decoration:none;
     box-shadow:0 6px 24px rgba(0,0,0,.2);
     transition:transform .2s,box-shadow .2s;
-    display:flex;align-items:center;gap:8px;
+    display:inline-flex;align-items:center;gap:8px;
   }
   .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.28);}
   .btn-secondary{
@@ -143,18 +146,18 @@
     font-weight:800;font-size:15px;text-decoration:none;
     border:2.5px solid rgba(255,255,255,.8);
     transition:all .2s;
-    display:flex;align-items:center;gap:8px;
+    display:inline-flex;align-items:center;gap:8px;
   }
   .btn-secondary:hover{background:rgba(255,255,255,.15);}
 
   .hero-image{
     position:relative;z-index:2;
-    flex:1;display:flex;justify-content:center;align-items:center;
+    flex:1;min-width:240px;display:flex;justify-content:center;align-items:center;
     animation:heroFloat 3s ease-in-out infinite;
   }
   @keyframes heroFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
   .hero-food-img{
-    width:min(420px,90vw);
+    width:min(420px,100%);
     border-radius:30px;
     box-shadow:0 24px 80px rgba(0,0,0,.35);
     object-fit:cover;aspect-ratio:1;
@@ -166,10 +169,9 @@
   .stat{text-align:center;}
   .stat-num{font-family:'Bangers',cursive;font-size:36px;color:#fff;line-height:1;}
   .stat-label{font-size:12px;color:rgba(255,255,255,.8);font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
-
   @keyframes fadeSlideUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
 
-  /* ─── SECTION COMMON ─── */
+  /* ─── SECTIONS ─── */
   section{padding:80px 6%;}
   .section-tag{
     display:inline-block;
@@ -181,27 +183,29 @@
   }
   .section-title{
     font-family:'Bangers',cursive;
-    font-size:clamp(36px,5vw,56px);
+    font-size:clamp(32px,5vw,56px);
     line-height:1.05;margin-bottom:10px;
   }
   .section-sub{font-size:16px;color:#666;font-weight:600;max-width:500px;}
 
-  /* ─── MARQUEE STRIP ─── */
+  /* ─── MARQUEE ─── */
   .marquee-strip{
     background:var(--dark);
     padding:14px 0;overflow:hidden;
     display:flex;
   }
   .marquee-track{
-    display:flex;gap:0;
-    animation:marquee 18s linear infinite;
+    display:flex;
+    animation:marquee 22s linear infinite;
     white-space:nowrap;
+    will-change:transform;
   }
   .marquee-item{
     padding:0 28px;
     font-family:'Bangers',cursive;font-size:20px;
     color:var(--yellow);letter-spacing:2px;
-    display:flex;align-items:center;gap:12px;
+    display:inline-flex;align-items:center;gap:12px;
+    flex-shrink:0;
   }
   .marquee-dot{color:var(--orange);font-size:14px;}
   @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
@@ -210,7 +214,7 @@
   .menu-section{background:#fff;}
   .menu-header{
     display:flex;justify-content:space-between;align-items:flex-end;
-    margin-bottom:48px;flex-wrap:wrap;gap:16px;
+    margin-bottom:32px;flex-wrap:wrap;gap:16px;
   }
   .menu-tabs{
     display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;
@@ -220,6 +224,7 @@
     font-weight:800;font-size:13px;cursor:pointer;
     transition:all .2s;background:#fff;color:#666;
     letter-spacing:.5px;text-transform:uppercase;
+    min-height:44px;
   }
   .tab.active,.tab:hover{
     background:linear-gradient(135deg,var(--yellow),var(--orange));
@@ -245,7 +250,7 @@
   }
   .menu-card-img{
     width:100%;height:200px;object-fit:cover;
-    transition:transform .4s;
+    transition:transform .4s;display:block;
   }
   .menu-card:hover .menu-card-img{transform:scale(1.06);}
   .menu-badge{
@@ -262,17 +267,18 @@
   }
   .menu-price{font-family:'Bangers',cursive;font-size:22px;color:var(--red);}
   .add-btn{
-    width:36px;height:36px;border-radius:50%;
+    width:40px;height:40px;border-radius:50%;
     background:linear-gradient(135deg,var(--yellow),var(--orange));
     border:none;cursor:pointer;
     font-size:20px;font-weight:900;color:var(--dark);
     display:flex;align-items:center;justify-content:center;
     transition:transform .2s,box-shadow .2s;
     box-shadow:0 4px 12px rgba(255,107,26,.3);
+    flex-shrink:0;
   }
   .add-btn:hover{transform:scale(1.15);}
 
-  /* ─── SPECIAL DEAL ─── */
+  /* ─── DEAL SECTION ─── */
   .deal-section{
     background:linear-gradient(135deg,var(--dark) 0%,#3D1200 100%);
     position:relative;overflow:hidden;
@@ -280,6 +286,7 @@
   .deal-section::before{
     content:'';position:absolute;inset:0;
     background:radial-gradient(circle at 70% 50%, rgba(255,208,0,.1) 0%,transparent 60%);
+    pointer-events:none;
   }
   .deal-grid{
     display:grid;grid-template-columns:1fr 1fr;
@@ -307,7 +314,7 @@
   .deal-img{
     width:100%;border-radius:24px;
     box-shadow:0 24px 60px rgba(0,0,0,.5);
-    object-fit:cover;aspect-ratio:4/3;
+    object-fit:cover;aspect-ratio:4/3;display:block;
   }
   .deal-sticker{
     position:absolute;top:-16px;right:-16px;
@@ -316,14 +323,13 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     font-family:'Bangers',cursive;
     box-shadow:0 8px 24px rgba(255,107,26,.4);
-    transform:rotate(12deg);
-    animation:spin-slow 8s linear infinite;
+    animation:spin-slow 8s ease-in-out infinite;
   }
   @keyframes spin-slow{0%{transform:rotate(12deg);}50%{transform:rotate(20deg);}100%{transform:rotate(12deg);}}
   .deal-sticker-top{font-size:12px;color:var(--dark);font-weight:900;}
   .deal-sticker-main{font-size:22px;color:var(--dark);}
 
-  /* ─── DELIVERY PARTNERS ─── */
+  /* ─── DELIVERY ─── */
   .delivery-section{background:var(--cream);text-align:center;}
   .delivery-cards{
     display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:40px;
@@ -337,22 +343,17 @@
     min-width:200px;
   }
   .delivery-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.14);}
-  .delivery-logo{
-    font-family:'Bangers',cursive;font-size:40px;letter-spacing:2px;
-  }
-  .swiggy-color{color:#FC8019;}
-  .zomato-color{color:#E23744;}
   .delivery-tagline{font-weight:700;font-size:13px;color:#888;text-transform:uppercase;letter-spacing:1px;}
   .delivery-btn{
     padding:10px 24px;border-radius:50px;
     font-weight:800;font-size:13px;text-decoration:none;
-    transition:transform .2s;display:block;
+    transition:transform .2s;display:inline-block;
+    min-height:44px;line-height:24px;
   }
   .delivery-btn:hover{transform:scale(1.05);}
-  .swiggy-btn{background:#FC8019;color:#fff;box-shadow:0 4px 16px rgba(252,128,25,.35);}
   .zomato-btn{background:#E23744;color:#fff;box-shadow:0 4px 16px rgba(226,55,68,.35);}
 
-  /* ─── TESTIMONIALS ─── */
+  /* ─── REVIEWS ─── */
   .reviews-section{background:#fff;}
   .reviews-grid{
     display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
@@ -371,7 +372,7 @@
     width:40px;height:40px;border-radius:50%;
     background:linear-gradient(135deg,var(--yellow),var(--orange));
     display:flex;align-items:center;justify-content:center;
-    font-weight:900;font-size:16px;color:var(--dark);
+    font-weight:900;font-size:16px;color:var(--dark);flex-shrink:0;
   }
   .reviewer-name{font-weight:800;font-size:14px;}
   .reviewer-loc{font-size:12px;color:#999;}
@@ -381,7 +382,6 @@
   .gallery-grid{
     display:grid;
     grid-template-columns:repeat(4,1fr);
-    grid-template-rows:auto auto;
     gap:16px;margin-top:40px;
   }
   .gallery-item{
@@ -389,11 +389,11 @@
     position:relative;cursor:pointer;
   }
   .gallery-item img{
-    width:100%;height:100%;object-fit:cover;
-    transition:transform .4s;aspect-ratio:1;
+    width:100%;height:200px;object-fit:cover;
+    transition:transform .4s;display:block;
   }
   .gallery-item:first-child{grid-column:span 2;grid-row:span 2;}
-  .gallery-item:first-child img{aspect-ratio:auto;}
+  .gallery-item:first-child img{height:100%;min-height:416px;}
   .gallery-item:hover img{transform:scale(1.08);}
   .gallery-overlay{
     position:absolute;inset:0;
@@ -415,13 +415,13 @@
   .contact-info .section-title{color:var(--dark);}
   .contact-items{margin-top:28px;display:flex;flex-direction:column;gap:18px;}
   .contact-item{
-    display:flex;align-items:center;gap:16px;
+    display:flex;align-items:flex-start;gap:16px;
     background:rgba(255,255,255,.3);
     padding:16px 20px;border-radius:16px;
     backdrop-filter:blur(8px);
     border:1.5px solid rgba(255,255,255,.5);
   }
-  .contact-icon{font-size:24px;width:44px;text-align:center;}
+  .contact-icon{font-size:24px;width:44px;text-align:center;flex-shrink:0;padding-top:2px;}
   .contact-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(0,0,0,.6);}
   .contact-value{font-weight:800;font-size:15px;color:var(--dark);}
   .map-embed{
@@ -429,7 +429,7 @@
     box-shadow:0 16px 48px rgba(0,0,0,.2);
     height:340px;
   }
-  .map-embed iframe{width:100%;height:100%;border:0;}
+  .map-embed iframe{width:100%;height:100%;border:0;display:block;}
 
   /* ─── FOOTER ─── */
   footer{
@@ -454,78 +454,89 @@
   .footer-links a:hover{color:var(--yellow);}
   .footer-copy{font-size:13px;color:rgba(255,255,255,.35);font-weight:600;}
 
-  /* ─── WHATSAPP FLOAT ─── */
-  .whatsapp-float{
-    position:fixed;bottom:28px;right:28px;z-index:9999;
-    width:60px;height:60px;border-radius:50%;
-    background:#25D366;
+  /* ─── FLOATING BUTTONS ─── */
+  .float-btn{
+    position:fixed;right:20px;z-index:9999;
+    width:56px;height:56px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 6px 28px rgba(37,211,102,.5);
     text-decoration:none;
-    animation:waFloat 2s ease-in-out infinite;
     transition:transform .2s;
   }
-  .whatsapp-float:hover{transform:scale(1.12);}
-  @keyframes waFloat{0%,100%{box-shadow:0 6px 28px rgba(37,211,102,.5);}50%{box-shadow:0 6px 48px rgba(37,211,102,.8);}}
-  .whatsapp-float svg{width:32px;height:32px;}
+  .float-btn:hover{transform:scale(1.12);}
+  .float-insta{
+    bottom:96px;
+    background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+    box-shadow:0 6px 24px rgba(131,58,180,.4);
+    animation:pulseGlow 2.5s ease-in-out infinite;
+  }
+  .float-wa{
+    bottom:28px;
+    background:#25D366;
+    box-shadow:0 6px 24px rgba(37,211,102,.4);
+    animation:pulseGlow 2s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4);}
+    50%{box-shadow:0 6px 44px rgba(37,211,102,.75);}
+  }
+  .float-insta{animation-name:pulseInsta;}
+  @keyframes pulseInsta{
+    0%,100%{box-shadow:0 6px 24px rgba(131,58,180,.4);}
+    50%{box-shadow:0 6px 44px rgba(253,29,29,.65);}
+  }
+  .float-btn svg{width:28px;height:28px;}
 
   /* ─── SCROLL REVEAL ─── */
-  .reveal{
-    opacity:0;transform:translateY(32px);
-    transition:opacity .7s ease,transform .7s ease;
-  }
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease;}
   .reveal.visible{opacity:1;transform:none;}
-  .reveal-left{
-    opacity:0;transform:translateX(-32px);
-    transition:opacity .7s ease,transform .7s ease;
-  }
+  .reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s ease,transform .7s ease;}
   .reveal-left.visible{opacity:1;transform:none;}
-  .reveal-right{
-    opacity:0;transform:translateX(32px);
-    transition:opacity .7s ease,transform .7s ease;
-  }
+  .reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s ease,transform .7s ease;}
   .reveal-right.visible{opacity:1;transform:none;}
 
   /* ─── RESPONSIVE ─── */
-  @media(max-width:900px){
+  @media(max-width:960px){
     .nav-links,.nav-cta{display:none;}
     .hamburger{display:flex;}
-    .hero{flex-direction:column;text-align:center;padding-top:100px;}
-    .hero-content{max-width:100%;}
-    .hero-btns{justify-content:center;}
-    .hero-stats{justify-content:center;}
-    .hero-image{margin-top:36px;}
     .deal-grid{grid-template-columns:1fr;}
     .deal-img-wrap{order:-1;}
     .contact-grid{grid-template-columns:1fr;}
-    .gallery-grid{grid-template-columns:repeat(2,1fr);}
-    .gallery-item:first-child{grid-column:span 2;}
+    .gallery-grid{
+      grid-template-columns:repeat(2,1fr);
+    }
+    .gallery-item:first-child{
+      grid-column:span 2;
+      grid-row:span 1;
+    }
+    .gallery-item:first-child img{min-height:200px;}
   }
-  @media(max-width:600px){
+  @media(max-width:768px){
+    nav{padding:12px 5%;}
+    .hero{
+      flex-direction:column;text-align:center;
+      padding:100px 5% 50px;
+      gap:30px;
+    }
+    .hero-content{max-width:100%;}
+    .hero-btns{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .hero-image{width:100%;}
+    .hero-food-img{width:min(340px,90%);}
     section{padding:60px 5%;}
-    .menu-grid{grid-template-columns:1fr 1fr;}
-    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .menu-grid{grid-template-columns:repeat(2,1fr);}
     .delivery-cards{flex-direction:column;align-items:center;}
+    .map-embed{height:260px;}
   }
-  @media(max-width:400px){
+  @media(max-width:500px){
     .menu-grid{grid-template-columns:1fr;}
-  }
-
-  /* ─── MOBILE MENU ─── */
-  .mobile-menu{
-    display:none;
-    position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;
-    background:var(--yellow);
-    flex-direction:column;align-items:center;justify-content:center;gap:28px;
-  }
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a{
-    font-family:'Bangers',cursive;font-size:34px;
-    color:var(--dark);text-decoration:none;letter-spacing:2px;
-  }
-  .mobile-close{
-    position:absolute;top:20px;right:24px;
-    background:none;border:none;font-size:36px;cursor:pointer;color:var(--dark);
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-item:first-child{grid-column:span 1;grid-row:span 1;}
+    .deal-sticker{width:72px;height:72px;top:-10px;right:-10px;}
+    .deal-sticker-main{font-size:17px;}
+    .float-btn{width:50px;height:50px;}
+    .float-btn svg{width:24px;height:24px;}
+    .float-insta{bottom:88px;}
+    .float-wa{bottom:24px;}
   }
 </style>
 </head>
@@ -533,7 +544,7 @@
 
 <!-- ─── MOBILE MENU ─── -->
 <div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <button class="mobile-close" onclick="toggleMenu()" aria-label="Close menu">✕</button>
   <a href="#menu" onclick="toggleMenu()">Menu</a>
   <a href="#deals" onclick="toggleMenu()">Deals</a>
   <a href="#delivery" onclick="toggleMenu()">Order</a>
@@ -541,53 +552,24 @@
 </div>
 
 <!-- ─── NAV ─── -->
-<nav>
+<nav id="mainNav">
   <div class="nav-logo">
-    <svg class="oasis-nav-logo" viewBox="0 0 178 50" xmlns="http://www.w3.org/2000/svg" style="height:46px;width:auto;">
-      <defs>
-        <linearGradient id="oRing" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#E91E8C"/>
-          <stop offset="60%" stop-color="#D81B60"/>
-          <stop offset="100%" stop-color="#FF4B2B"/>
-        </linearGradient>
-        <linearGradient id="flameG" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#FF9800"/>
-          <stop offset="100%" stop-color="#FFD600"/>
-        </linearGradient>
-        <linearGradient id="waveG" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#FFD000"/>
-          <stop offset="100%" stop-color="#FF6B1A"/>
-        </linearGradient>
-      </defs>
-      <!-- Flame chip above O -->
-      <ellipse cx="20" cy="6" rx="7" ry="3.5" fill="url(#flameG)" transform="rotate(-15 20 6)"/>
-      <!-- O ring -->
-      <circle cx="20" cy="27" r="15" fill="none" stroke="url(#oRing)" stroke-width="5.5"/>
-      <!-- asis bold text -->
-      <text x="39" y="38" font-family="'Arial Black',Impact,'Helvetica Neue',sans-serif" font-weight="900" font-size="26" fill="#1A0A00" letter-spacing="-0.5">asis</text>
-      <!-- 3 wave swooshes -->
-      <path d="M4,42 C9,39 15,45 21,42 C27,39 33,45 39,42" stroke="url(#waveG)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-      <path d="M2,46 C9,43 17,49 25,46 C33,43 41,49 49,46" stroke="url(#waveG)" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.75"/>
-      <!-- Chips script -->
-      <text x="96" y="28" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="15" fill="#7B4F1E" font-weight="600">Chips</text>
-      <!-- Bite into Bliss tagline -->
-      <text x="89" y="42" font-family="Georgia,serif" font-style="italic" font-size="10" fill="#A07040" letter-spacing="0.3">Bite into Bliss</text>
-    </svg>
+    <span class="nav-brand">Flavour <span>Stop</span></span>
   </div>
   <ul class="nav-links">
     <li><a href="#menu">Menu</a></li>
     <li><a href="#deals">Deals</a></li>
     <li><a href="#delivery">Delivery</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="https://www.instagram.com/the_oasis.cafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">📸 Instagram</a></li>
+    <li><a href="#" target="_blank">📸 Instagram</a></li>
   </ul>
   <div style="display:flex;align-items:center;gap:10px;">
-    <a href="https://www.instagram.com/the_oasis.cafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="nav-cta" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);padding:10px 16px;" title="Follow us on Instagram">
+    <a href="#" target="_blank" class="nav-cta" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);padding:10px 14px;" title="Follow us on Instagram">
       <svg viewBox="0 0 24 24" fill="white" width="18" height="18" style="display:block;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
     </a>
-    <a href="tel:+919043198313" class="nav-cta">📞 Call Now</a>
+    <a href="tel:+919876543210" class="nav-cta">📞 Call Now</a>
   </div>
-  <button class="hamburger" onclick="toggleMenu()">
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -600,40 +582,12 @@
     <div class="circle"></div>
   </div>
   <div class="hero-content">
-    <!-- Hero Logo -->
-    <svg viewBox="0 0 300 90" xmlns="http://www.w3.org/2000/svg" style="width:min(300px,80vw);margin-bottom:18px;filter:drop-shadow(0 4px 18px rgba(0,0,0,0.22));animation:fadeSlideUp .6s ease both;" aria-label="Oasis Chips">
-      <defs>
-        <linearGradient id="hoRing" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#E91E8C"/>
-          <stop offset="60%" stop-color="#D81B60"/>
-          <stop offset="100%" stop-color="#FF4B2B"/>
-        </linearGradient>
-        <linearGradient id="hFlame" x1="0%" y1="100%" x2="80%" y2="0%">
-          <stop offset="0%" stop-color="#FF9800"/>
-          <stop offset="100%" stop-color="#FFD600"/>
-        </linearGradient>
-        <linearGradient id="hWave" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#FFD000"/>
-          <stop offset="100%" stop-color="#FF6B1A"/>
-        </linearGradient>
-      </defs>
-      <ellipse cx="34" cy="9" rx="11" ry="5.5" fill="url(#hFlame)" transform="rotate(-15 34 9)"/>
-      <circle cx="34" cy="44" r="25" fill="none" stroke="url(#hoRing)" stroke-width="8.5"/>
-      <text x="64" y="60" font-family="'Arial Black',Impact,sans-serif" font-weight="900" font-size="44" fill="white" letter-spacing="-0.5">asis</text>
-      <path d="M8,70 C17,65 27,73 37,70 C47,65 57,73 67,70" stroke="url(#hWave)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-      <path d="M5,77 C17,72 30,80 43,77 C56,72 69,80 82,77" stroke="url(#hWave)" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.75"/>
-      <path d="M2,83 C17,78 33,86 50,83 C67,78 83,86 100,83" stroke="url(#hWave)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
-      <text x="160" y="54" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="27" fill="white" font-weight="600">Chips</text>
-      <text x="147" y="73" font-family="Georgia,serif" font-style="italic" font-size="16" fill="rgba(255,255,255,0.88)" letter-spacing="0.5">Bite into Bliss</text>
-      <rect x="108" y="78" width="185" height="14" rx="7" fill="#00BCD4" opacity="0.9"/>
-      <text x="200" y="89" font-family="'Arial',sans-serif" font-size="8" fill="white" font-weight="700" text-anchor="middle" letter-spacing="1.5">CHIPS, SWEETS &amp; SAVORIES</text>
-    </svg>
-    <div class="hero-badge">📍 Jothipuram, Coimbatore</div>
+    <div class="hero-badge" style="animation:fadeSlideUp .6s ease both;">📍 Gandhipuram, Coimbatore</div>
     <h1>Every Bite is<br><span>Pure Bliss</span></h1>
     <p class="hero-sub">Burgers, crispy fries, bubble teas, fried chicken &amp; more — freshly made with love in Coimbatore.</p>
     <div class="hero-btns">
       <a href="#menu" class="btn-primary">🍽️ Explore Menu</a>
-      <a href="tel:+919043198313" class="btn-secondary">📞 Order Now</a>
+      <a href="tel:+919876543210" class="btn-secondary">📞 Order Now</a>
     </div>
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
@@ -642,12 +596,12 @@
     </div>
   </div>
   <div class="hero-image">
-    <img class="hero-food-img" src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700&auto=format&fit=crop" alt="Oasis Chips Food"/>
+    <img class="hero-food-img" src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700&auto=format&fit=crop" alt="Flavour Stop Food" loading="eager"/>
   </div>
 </section>
 
 <!-- ─── MARQUEE ─── -->
-<div class="marquee-strip">
+<div class="marquee-strip" aria-hidden="true">
   <div class="marquee-track">
     <span class="marquee-item">🍔 Burgers <span class="marquee-dot">●</span></span>
     <span class="marquee-item">🍟 Crispy Fries <span class="marquee-dot">●</span></span>
@@ -685,102 +639,102 @@
 
   <div class="menu-grid" id="menuGrid">
 
-    <div class="menu-card reveal" data-cat="mains">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop" alt="Burger"/>
+    <div class="menu-card" data-cat="mains">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop" alt="Burger" loading="lazy"/>
       <div class="menu-badge">⭐ Bestseller</div>
       <div class="menu-card-body">
         <div class="menu-card-title">Special Burger</div>
         <div class="menu-card-desc">Double patty, fresh veggies, secret sauce on a toasted sesame bun</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹120</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Special Burger">+</button>
         </div>
       </div>
     </div>
 
-    <div class="menu-card reveal" data-cat="snacks">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&auto=format&fit=crop" alt="French Fries"/>
+    <div class="menu-card" data-cat="snacks">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&auto=format&fit=crop" alt="French Fries" loading="lazy"/>
       <div class="menu-card-body">
         <div class="menu-card-title">Crispy French Fries</div>
         <div class="menu-card-desc">Golden, salted, perfectly crispy — best paired with any burger</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹60</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Fries">+</button>
         </div>
       </div>
     </div>
 
-    <div class="menu-card reveal" data-cat="mains">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&auto=format&fit=crop" alt="Fried Chicken"/>
+    <div class="menu-card" data-cat="mains">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=500&auto=format&fit=crop" alt="Fried Chicken" loading="lazy"/>
       <div class="menu-badge" style="background:var(--orange);">🔥 Spicy</div>
       <div class="menu-card-body">
         <div class="menu-card-title">Fried Chicken</div>
         <div class="menu-card-desc">Crispy golden coating, juicy inside — our secret spice blend</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹150</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Fried Chicken">+</button>
         </div>
       </div>
     </div>
 
-    <div class="menu-card reveal" data-cat="drinks">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&auto=format&fit=crop" alt="Bubble Tea"/>
+    <div class="menu-card" data-cat="drinks">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&auto=format&fit=crop" alt="Bubble Tea" loading="lazy"/>
       <div class="menu-badge" style="background:#8B5CF6;">✨ Trending</div>
       <div class="menu-card-body">
         <div class="menu-card-title">Bubble Tea</div>
         <div class="menu-card-desc">Creamy, sweet &amp; loaded with chewy tapioca pearls</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹99</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Bubble Tea">+</button>
         </div>
       </div>
     </div>
 
-    <div class="menu-card reveal" data-cat="drinks">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop" alt="Coffee"/>
+    <div class="menu-card" data-cat="drinks">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop" alt="Coffee" loading="lazy"/>
       <div class="menu-card-body">
         <div class="menu-card-title">Fresh Coffee</div>
         <div class="menu-card-desc">Rich espresso shots with silky steamed milk — your daily fix</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹50</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Coffee">+</button>
         </div>
       </div>
     </div>
 
-    <div class="menu-card reveal" data-cat="drinks">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&auto=format&fit=crop" alt="Tea"/>
+    <div class="menu-card" data-cat="drinks">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&auto=format&fit=crop" alt="Tea" loading="lazy"/>
       <div class="menu-card-body">
         <div class="menu-card-title">Special Tea</div>
         <div class="menu-card-desc">Aromatic masala tea &amp; premium blends brewed to perfection</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹30</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Tea">+</button>
         </div>
       </div>
     </div>
 
-    <div class="menu-card reveal" data-cat="mains">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&auto=format&fit=crop" alt="Sandwich"/>
+    <div class="menu-card" data-cat="mains">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&auto=format&fit=crop" alt="Sandwich" loading="lazy"/>
       <div class="menu-card-body">
         <div class="menu-card-title">Grilled Sandwich</div>
         <div class="menu-card-desc">Loaded with veggies, cheese &amp; grilled to golden perfection</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹80</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Sandwich">+</button>
         </div>
       </div>
     </div>
 
-    <div class="menu-card reveal" data-cat="mains">
-      <img class="menu-card-img" src="https://images.unsplash.com/photo-1600555379765-f4b47e5a8a1b?w=500&auto=format&fit=crop" alt="Meal Deal"/>
+    <div class="menu-card" data-cat="mains">
+      <img class="menu-card-img" src="https://images.unsplash.com/photo-1600555379765-f4b47e5a8a1b?w=500&auto=format&fit=crop" alt="Meal Deal" loading="lazy"/>
       <div class="menu-badge">🎉 Best Value</div>
       <div class="menu-card-body">
         <div class="menu-card-title">Ultimate Meal Deal</div>
         <div class="menu-card-desc">Juicy burger + crispy fries + chilled drink — all in one plate!</div>
         <div class="menu-card-footer">
           <span class="menu-price">₹199</span>
-          <button class="add-btn" onclick="orderNow()">+</button>
+          <button class="add-btn" onclick="orderNow()" aria-label="Order Meal Deal">+</button>
         </div>
       </div>
     </div>
@@ -793,7 +747,7 @@
   <div class="deal-grid">
     <div class="deal-content reveal-left">
       <div class="section-tag">Limited Offer</div>
-      <h2 class="section-title" style="color:#fff;">The Ultimate<br>Meal Deal 🔥</h2>
+      <h2 class="section-title">The Ultimate<br>Meal Deal 🔥</h2>
       <p class="section-sub">Everything you love — packed into one unbeatable combo.</p>
       <ul class="deal-list">
         <li><div class="deal-icon">🍔</div> Juicy Double Patty Burger</li>
@@ -801,10 +755,10 @@
         <li><div class="deal-icon">🥤</div> Chilled Refreshing Drink</li>
         <li><div class="deal-icon">💰</div> All this for just <strong style="color:var(--yellow);">₹199</strong></li>
       </ul>
-      <a href="tel:+919043198313" class="btn-primary" style="display:inline-flex;">📞 Order This Deal</a>
+      <a href="tel:+919876543210" class="btn-primary">📞 Order This Deal</a>
     </div>
     <div class="deal-img-wrap reveal-right">
-      <img class="deal-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop" alt="Meal Deal"/>
+      <img class="deal-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&auto=format&fit=crop" alt="Meal Deal" loading="lazy"/>
       <div class="deal-sticker">
         <div class="deal-sticker-top">SAVE</div>
         <div class="deal-sticker-main">₹50</div>
@@ -814,12 +768,12 @@
   </div>
 </section>
 
-<!-- ─── DELIVERY PARTNERS ─── -->
+<!-- ─── DELIVERY ─── -->
 <section class="delivery-section" id="delivery">
   <div class="reveal" style="text-align:center;">
     <div class="section-tag">Order Online</div>
     <h2 class="section-title">Also Available On</h2>
-    <p class="section-sub" style="margin:0 auto;">Get your Oasis Chips favourites delivered hot &amp; fresh to your door!</p>
+    <p class="section-sub" style="margin:0 auto;">Get your Flavour Stop favourites delivered hot &amp; fresh to your door!</p>
   </div>
   <div class="delivery-cards">
     <div class="delivery-card reveal" style="min-width:280px;max-width:380px;padding:36px 52px;">
@@ -829,9 +783,9 @@
         <text x="19" y="32" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="22" fill="white">z</text>
         <text x="42" y="34" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="24" fill="#E23744" letter-spacing="-0.5">omato</text>
       </svg>
-      <div style="font-size:14px;font-weight:700;color:#555;margin-top:8px;">25&#8211;35 min delivery &#9889;</div>
+      <div style="font-size:14px;font-weight:700;color:#555;margin-top:8px;">25–35 min delivery ⚡</div>
       <div class="delivery-tagline" style="margin:8px 0;">Order &amp; Track in Real-Time</div>
-      <a href="https://www.zomato.com" target="_blank" class="delivery-btn zomato-btn" style="font-size:15px;padding:13px 32px;margin-top:6px;">Order on Zomato &#x1F6F5;</a>
+      <a href="https://www.zomato.com" target="_blank" rel="noopener" class="delivery-btn zomato-btn" style="font-size:15px;padding:13px 32px;margin-top:6px;">Order on Zomato 🛵</a>
     </div>
   </div>
 </section>
@@ -845,10 +799,10 @@
   <div class="reviews-grid">
     <div class="review-card reveal">
       <div class="stars">★★★★★</div>
-      <p class="review-text">"The burger here is absolutely amazing! Crispy outside, juicy inside. Best in Coimbatore for sure. Visit Oasis!"</p>
+      <p class="review-text">"The burger here is absolutely amazing! Crispy outside, juicy inside. Best in Coimbatore for sure. Visit Flavour Stop!"</p>
       <div class="reviewer">
         <div class="reviewer-avatar">K</div>
-        <div><div class="reviewer-name">Karthik R.</div><div class="reviewer-loc">Jothipuram, Coimbatore</div></div>
+        <div><div class="reviewer-name">Karthik R.</div><div class="reviewer-loc">Gandhipuram, Coimbatore</div></div>
       </div>
     </div>
     <div class="review-card reveal">
@@ -856,7 +810,7 @@
       <p class="review-text">"Bubble tea is soooo good! Never had better in the area. The staff is friendly and place is always clean."</p>
       <div class="reviewer">
         <div class="reviewer-avatar">P</div>
-        <div><div class="reviewer-name">Priya S.</div><div class="reviewer-loc">Periyanaickenpalayam</div></div>
+        <div><div class="reviewer-name">Priya S.</div><div class="reviewer-loc">RS Puram, Coimbatore</div></div>
       </div>
     </div>
     <div class="review-card reveal">
@@ -878,23 +832,23 @@
   </div>
   <div class="gallery-grid">
     <div class="gallery-item reveal">
-      <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700&auto=format&fit=crop" alt="Food" style="height:100%;min-height:300px;"/>
+      <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700&auto=format&fit=crop" alt="Food spread" loading="lazy"/>
       <div class="gallery-overlay"><span>Our Famous Spread</span></div>
     </div>
     <div class="gallery-item reveal">
-      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop" alt="Burger"/>
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&auto=format&fit=crop" alt="Burger" loading="lazy"/>
       <div class="gallery-overlay"><span>Special Burger</span></div>
     </div>
     <div class="gallery-item reveal">
-      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&auto=format&fit=crop" alt="Bubble Tea"/>
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&auto=format&fit=crop" alt="Bubble Tea" loading="lazy"/>
       <div class="gallery-overlay"><span>Bubble Tea</span></div>
     </div>
     <div class="gallery-item reveal">
-      <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&auto=format&fit=crop" alt="Fried Chicken"/>
+      <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&auto=format&fit=crop" alt="Fried Chicken" loading="lazy"/>
       <div class="gallery-overlay"><span>Fried Chicken</span></div>
     </div>
     <div class="gallery-item reveal">
-      <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&auto=format&fit=crop" alt="Fries"/>
+      <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&auto=format&fit=crop" alt="Fries" loading="lazy"/>
       <div class="gallery-overlay"><span>Crispy Fries</span></div>
     </div>
   </div>
@@ -911,14 +865,14 @@
           <div class="contact-icon">📍</div>
           <div>
             <div class="contact-label">Address</div>
-            <div class="contact-value">No1 Thulasi Ram Plaza, HP Bunk Thottam,<br>Samichettipalayam Road, Jothipuram,<br>Coimbatore – 641 047</div>
+            <div class="contact-value">12/3A, Nehru Street, Near Bus Stand,<br>Gandhipuram, Coimbatore – 641 012</div>
           </div>
         </div>
         <div class="contact-item">
           <div class="contact-icon">📞</div>
           <div>
             <div class="contact-label">Phone</div>
-            <div class="contact-value"><a href="tel:+919043198313" style="color:inherit;text-decoration:none;">90431 98313</a></div>
+            <div class="contact-value"><a href="tel:+919876543210" style="color:inherit;text-decoration:none;">98765 43210</a></div>
           </div>
         </div>
         <div class="contact-item">
@@ -932,22 +886,23 @@
           <div class="contact-icon">💬</div>
           <div>
             <div class="contact-label">WhatsApp Order</div>
-            <div class="contact-value"><a href="https://wa.me/919043198313" target="_blank" style="color:inherit;text-decoration:none;">Chat to Order Now →</a></div>
+            <div class="contact-value"><a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">Chat to Order Now →</a></div>
           </div>
         </div>
         <div class="contact-item">
           <div class="contact-icon">📸</div>
           <div>
             <div class="contact-label">Instagram</div>
-            <div class="contact-value"><a href="https://www.instagram.com/the_oasis.cafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" style="color:inherit;text-decoration:none;">@the_oasis.cafe →</a></div>
+            <div class="contact-value"><a href="#" target="_blank" style="color:inherit;text-decoration:none;">@flavourstop.cbe →</a></div>
           </div>
         </div>
       </div>
     </div>
     <div class="map-embed reveal-right">
       <iframe
-        src="https://maps.google.com/maps?q=11.1550324,76.9439189&z=17&output=embed"
-        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        src="https://maps.google.com/maps?q=11.0168,76.9558&z=16&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Flavour Stop Location">
       </iframe>
     </div>
   </div>
@@ -955,68 +910,98 @@
 
 <!-- ─── FOOTER ─── -->
 <footer>
-  <div class="footer-logo">Oasis <span>Chips</span></div>
-  <p style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:20px;font-weight:600;">Bite into Bliss · Chips, Sweets &amp; Savories · Coimbatore</p>
+  <div class="footer-logo">Flavour <span>Stop</span></div>
+  <p style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:20px;font-weight:600;">Bite into Bliss · Chips, Burgers &amp; More · Coimbatore</p>
   <ul class="footer-links">
     <li><a href="#home">Home</a></li>
     <li><a href="#menu">Menu</a></li>
     <li><a href="#deals">Deals</a></li>
     <li><a href="#delivery">Order Online</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="https://www.instagram.com/the_oasis.cafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">📸 Instagram</a></li>
+    <li><a href="#" target="_blank">📸 Instagram</a></li>
   </ul>
-  <p class="footer-copy">© 2026 Oasis Chips. All rights reserved. Made with ❤️ in Coimbatore.</p>
+  <p class="footer-copy">© 2026 Flavour Stop. All rights reserved. Made with ❤️ in Coimbatore.</p>
 </footer>
 
-<!-- ─── WHATSAPP FLOAT ─── -->
-<a href="https://www.instagram.com/the_oasis.cafe?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="whatsapp-float" title="Follow on Instagram" style="bottom:100px;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);animation:waFloat 2.5s ease-in-out infinite;">
-  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+<!-- ─── FLOATING BUTTONS ─── -->
+<a href="#" target="_blank" rel="noopener" class="float-btn float-insta" title="Follow on Instagram" aria-label="Instagram">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
 </a>
-<a href="https://wa.me/919043198313?text=Hi%20Oasis%20Chips!%20I%20want%20to%20place%20an%20order%20🍔" target="_blank" class="whatsapp-float" title="Order on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
+<a href="https://wa.me/919876543210?text=Hi%20Flavour%20Stop!%20I%20want%20to%20place%20an%20order%20%F0%9F%8D%94" target="_blank" rel="noopener" class="float-btn float-wa" title="Order on WhatsApp" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
 <script>
   // ─── SCROLL REVEAL ───
-  const reveals = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+  const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObserver.unobserve(e.target);
+      }
     });
-  },{threshold:.12});
-  reveals.forEach(el=>io.observe(el));
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => revealObserver.observe(el));
 
   // ─── STAGGER MENU CARDS ───
-  document.querySelectorAll('.menu-card').forEach((c,i)=>{
-    c.style.transitionDelay = (i*0.07)+'s';
+  document.querySelectorAll('.menu-card').forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(24px)';
+    c.style.transition = `opacity .5s ${i * 0.06}s ease, transform .5s ${i * 0.06}s ease, box-shadow .3s, transform .3s`;
+    // Use IntersectionObserver for cards too
+    const cardObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          cardObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    cardObs.observe(c);
   });
 
   // ─── MENU FILTER ───
-  function filterMenu(cat, btn){
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('.menu-card').forEach(card=>{
-      const show = cat==='all' || card.dataset.cat===cat;
-      card.style.display = show ? 'block' : 'none';
+    document.querySelectorAll('.menu-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      // Use '' not 'block' so grid layout is preserved
+      card.style.display = show ? '' : 'none';
     });
   }
 
   // ─── MOBILE MENU ───
-  function toggleMenu(){
-    document.getElementById('mobileMenu').classList.toggle('open');
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+    // Prevent body scroll when menu open
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
   }
 
-  // ─── ORDER NOW ───
-  function orderNow(){
-    window.open('https://wa.me/919043198313?text=Hi%20Oasis%20Chips!%20I%20want%20to%20order%20🍔','_blank');
+  // ─── ORDER NOW (WhatsApp) ───
+  function orderNow() {
+    window.open('https://wa.me/919876543210?text=Hi%20Flavour%20Stop!%20I%20want%20to%20order%20%F0%9F%8D%94', '_blank');
   }
 
   // ─── NAV SHRINK ON SCROLL ───
-  window.addEventListener('scroll',()=>{
-    const nav = document.querySelector('nav');
-    nav.style.padding = window.scrollY > 60 ? '10px 6%' : '14px 6%';
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '10px 6%';
+    } else {
+      nav.style.padding = '14px 6%';
+    }
+  }, { passive: true });
+
+  // ─── CLOSE MOBILE MENU ON RESIZE ───
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960) {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
   });
 </script>
 </body>
